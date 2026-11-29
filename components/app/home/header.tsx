@@ -18,7 +18,7 @@ export async function HomeHeader({ user }: HomeHeaderProps) {
       <Link
         href="/"
         title={APP_NAME}
-        className="max-w-full min-w-0 justify-self-start truncate rounded-sm font-serif text-sm font-semibold tracking-tight uppercase outline-none focus-visible:ring-2 focus-visible:ring-current sm:text-xl"
+        className="max-w-full min-w-0 justify-self-start truncate rounded-sm text-sm font-semibold tracking-tight uppercase outline-none focus-visible:ring-2 focus-visible:ring-current sm:text-xl"
       >
         {APP_NAME}
       </Link>
