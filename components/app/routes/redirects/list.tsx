@@ -67,7 +67,7 @@ export function RedirectList({
               href={redirect.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/destination focus-visible:ring-ring inline-flex max-w-full min-w-0 items-center gap-1 rounded-sm text-xs outline-none focus-visible:ring-2 @lg:max-w-72"
+              className="group/destination focus-visible:ring-ring inline-flex max-w-full min-w-0 items-center gap-1 rounded-sm text-xs outline-none focus-visible:ring-2 @lg:max-w-[min(100%,18rem)]"
               title={redirect.url}
               aria-label={t('admin.routes.redirects.openDestination', { url: redirect.url })}
             >
@@ -82,7 +82,14 @@ export function RedirectList({
         {
           label: t('admin.routes.redirects.shared.statusCode'),
           width: '4.5rem',
-          render: (redirect) => <Badge variant="outline">{redirect.statusCode}</Badge>,
+          render: (redirect) => (
+            <Tooltip>
+              <TooltipTrigger render={<Badge variant="outline" className="max-w-full" />}>
+                <span className="min-w-0 truncate">{redirect.statusCode}</span>
+              </TooltipTrigger>
+              <TooltipContent side="top">{redirect.statusCode}</TooltipContent>
+            </Tooltip>
+          ),
         },
       ]}
       loading={loading}

@@ -67,7 +67,7 @@ export function ProxyList({
               href={proxy.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/upstream focus-visible:ring-ring inline-flex max-w-full min-w-0 items-center gap-1 rounded-sm text-xs outline-none focus-visible:ring-2 @lg:max-w-72"
+              className="group/upstream focus-visible:ring-ring inline-flex max-w-full min-w-0 items-center gap-1 rounded-sm text-xs outline-none focus-visible:ring-2 @lg:max-w-[min(100%,18rem)]"
               title={proxy.url}
               aria-label={t('admin.routes.proxies.openUpstream', { url: proxy.url })}
             >
@@ -82,7 +82,14 @@ export function ProxyList({
         {
           label: t('admin.routes.proxies.columns.method'),
           width: '4.5rem',
-          render: (proxy) => <Badge variant="outline">{proxy.method}</Badge>,
+          render: (proxy) => (
+            <Tooltip>
+              <TooltipTrigger render={<Badge variant="outline" className="max-w-full" />}>
+                <span className="min-w-0 truncate">{proxy.method}</span>
+              </TooltipTrigger>
+              <TooltipContent side="top">{proxy.method}</TooltipContent>
+            </Tooltip>
+          ),
         },
       ]}
       loading={loading}

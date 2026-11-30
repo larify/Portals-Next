@@ -67,7 +67,7 @@ export function CacheList({
               href={cache.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/upstream focus-visible:ring-ring inline-flex max-w-full min-w-0 items-center gap-1 rounded-sm text-xs outline-none focus-visible:ring-2 @lg:max-w-72"
+              className="group/upstream focus-visible:ring-ring inline-flex max-w-full min-w-0 items-center gap-1 rounded-sm text-xs outline-none focus-visible:ring-2 @lg:max-w-[min(100%,18rem)]"
               title={cache.url}
               aria-label={t('admin.routes.caches.openUpstream', { url: cache.url })}
             >
@@ -82,7 +82,14 @@ export function CacheList({
         {
           label: t('admin.routes.caches.columns.method'),
           width: '4.5rem',
-          render: (cache) => <Badge variant="outline">{cache.method}</Badge>,
+          render: (cache) => (
+            <Tooltip>
+              <TooltipTrigger render={<Badge variant="outline" className="max-w-full" />}>
+                <span className="min-w-0 truncate">{cache.method}</span>
+              </TooltipTrigger>
+              <TooltipContent side="top">{cache.method}</TooltipContent>
+            </Tooltip>
+          ),
         },
       ]}
       loading={loading}

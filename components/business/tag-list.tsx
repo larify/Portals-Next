@@ -17,7 +17,7 @@ export function TagList({ tags }: { tags?: readonly TagOption[] | null }) {
   }
 
   return (
-    <div className="flex max-w-56 items-center gap-1.5">
+    <div className="flex max-w-[min(100%,14rem)] min-w-0 items-center gap-1.5">
       {visible.map((tag) => (
         <span key={tag.id} className="min-w-0">
           <TagBadge tag={tag} />

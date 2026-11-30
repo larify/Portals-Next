@@ -62,7 +62,10 @@ export function OriginalList({
           label: t('admin.routes.originals.form.contentType'),
           width: 'minmax(0, 1.5fr)',
           render: (original) => (
-            <span className="block max-w-full min-w-0 truncate @lg:max-w-72" title={original.contentType}>
+            <span
+              className="block max-w-full min-w-0 truncate @lg:max-w-[min(100%,18rem)]"
+              title={original.contentType}
+            >
               {original.contentType}
             </span>
           ),

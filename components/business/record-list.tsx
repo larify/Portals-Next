@@ -137,14 +137,16 @@ export function RecordList<Item extends RecordListItem>({
                 </Label>
               </div>
               <div className="text-muted-foreground hidden text-sm font-medium @4xl:contents">
-                <span>{t('shared.name')}</span>
-                <span>{secondaryColumn.label}</span>
+                <span className="truncate">{t('shared.name')}</span>
+                <span className="truncate">{secondaryColumn.label}</span>
                 {detailColumns.map((column) => (
-                  <span key={column.label}>{column.label}</span>
+                  <span key={column.label} className="truncate">
+                    {column.label}
+                  </span>
                 ))}
-                {statusLabel && <span className="text-center">{statusLabel}</span>}
-                <span>{t('shared.updatedAt')}</span>
-                <span className="text-center">{t('shared.actions')}</span>
+                {statusLabel && <span className="truncate text-center">{statusLabel}</span>}
+                <span className="truncate">{t('shared.updatedAt')}</span>
+                <span className="truncate text-center">{t('shared.actions')}</span>
               </div>
             </div>
             <ul role="list" className="space-y-4">
@@ -165,17 +167,26 @@ export function RecordList<Item extends RecordListItem>({
                         onCheckedChange={(checked) => onSelect(item.id, checked)}
                       />
                     </div>
-                    <div className="min-w-0 @max-4xl:col-start-2 @max-4xl:row-start-1 @max-4xl:self-end">{title}</div>
-                    <div className="min-w-0 @max-4xl:col-start-2 @max-4xl:row-start-2 @max-4xl:self-start">
+                    <div className="min-w-0 overflow-hidden @max-4xl:col-start-2 @max-4xl:row-start-1 @max-4xl:self-end">
+                      {title}
+                    </div>
+                    <div className="min-w-0 overflow-hidden @max-4xl:col-start-2 @max-4xl:row-start-2 @max-4xl:self-start">
                       {secondaryColumn.render(item)}
                     </div>
                     <div className="text-muted-foreground flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 text-xs @max-4xl:col-span-2 @max-4xl:col-start-2 @max-4xl:row-start-3 @max-4xl:mt-2 @4xl:contents">
                       {detailColumns.map((column) => (
-                        <div key={column.label} className="max-w-full min-w-0 empty:hidden @4xl:empty:block">
+                        <div
+                          key={column.label}
+                          className="max-w-full min-w-0 overflow-hidden empty:hidden @4xl:empty:block"
+                        >
                           {column.render(item)}
                         </div>
                       ))}
-                      <time dateTime={item.updatedAt} className="tabular-nums @4xl:order-2">
+                      <time
+                        dateTime={item.updatedAt}
+                        title={formatDateTime(item.updatedAt)}
+                        className="min-w-0 truncate tabular-nums @4xl:order-2"
+                      >
                         {formatDateTime(item.updatedAt)}
                       </time>
                     </div>
