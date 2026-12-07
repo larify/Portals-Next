@@ -14,7 +14,7 @@ function renderNodes(nodes: readonly CompiledNode[]): string {
     (collections[node.collection ?? 'outbounds'] ??= []).push(node.value);
   }
 
-  return JSON.stringify(collections);
+  return JSON.stringify(collections, null, 2);
 }
 
 export function assemble(input: CompileParams = {}): CompileResult {

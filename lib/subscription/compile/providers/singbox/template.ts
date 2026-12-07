@@ -69,7 +69,7 @@ export const template = defineTemplate({
       nodes.filter((node) => node.collection === 'endpoints').map((node) => node.value),
     );
 
-    return JSON.stringify(document.value);
+    return JSON.stringify(document.value, null, 2);
   },
 });
 
