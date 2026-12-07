@@ -7,6 +7,7 @@ export const CODE_LANGUAGES = [
   { value: 'typescript', label: 'TypeScript', contentType: withCharset('text/plain') },
   { value: 'yaml', label: 'YAML', contentType: 'application/yaml' },
   { value: 'toml', label: 'TOML', contentType: 'application/toml' },
+  { value: 'ini', label: 'INI', contentType: withCharset('text/plain') },
   { value: 'xml', label: 'XML', contentType: withCharset('application/xml') },
   { value: 'html', label: 'HTML', contentType: withCharset('text/html') },
   { value: 'css', label: 'CSS', contentType: withCharset('text/css') },
