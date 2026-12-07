@@ -7,6 +7,7 @@ import { HomeHeader } from '@/components/app/home/header';
 import { HomeSceneProvider } from '@/components/app/home/scene-provider';
 import { HomeStarfield } from '@/components/app/home/starfield';
 import { PreferencesProvider } from '@/components/app/settings/system/preferences-provider';
+import { Toaster } from '@/components/ui/sonner';
 import { getRequestSession } from '@/lib/auth/session';
 import { APP_NAME } from '@/lib/constants/app';
 import { getRequestPreferences } from '@/lib/services/preferences/server';
@@ -54,6 +55,7 @@ export default function Page() {
           <HomePage />
         </Suspense>
       </div>
+      <Toaster />
     </HomeSceneProvider>
   );
 }

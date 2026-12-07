@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Suspense } from 'react';
 import { AuthShell } from '@/components/app/auth/auth-shell';
 import { PreferencesProvider } from '@/components/app/settings/system/preferences-provider';
+import { Toaster } from '@/components/ui/sonner';
 import { getRequestPreferences } from '@/lib/services/preferences/server';
 
 async function AuthLayoutContent({ children }: { children: ReactNode }) {
@@ -20,8 +21,11 @@ async function AuthLayoutContent({ children }: { children: ReactNode }) {
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <Suspense fallback={<div className="bg-background min-h-svh" />}>
-      <AuthLayoutContent>{children}</AuthLayoutContent>
-    </Suspense>
+    <>
+      <Suspense fallback={<div className="bg-background min-h-svh" />}>
+        <AuthLayoutContent>{children}</AuthLayoutContent>
+      </Suspense>
+      <Toaster />
+    </>
   );
 }

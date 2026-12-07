@@ -5,12 +5,16 @@ import { Home, PanelLeft } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { LanguageControl, ThemeControl } from '@/components/app/settings/system/preferences-controls';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { SidebarInset, SidebarProvider, useSidebar } from '@/components/ui/sidebar';
+import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { UNAUTHORIZED_EVENT } from '@/lib/client/unauthorized';
 import { AppSidebar } from './app-sidebar';
 import { UserMenu } from './user-menu';
 
@@ -43,6 +47,23 @@ function AdminHeader() {
 }
 
 export function AdminShell({ children, defaultOpen }: { children: ReactNode; defaultOpen: boolean }) {
+  const [redirecting, setRedirecting] = useState(false);
+
+  useEffect(() => {
+    const redirectToSignIn = () => {
+      window.location.replace('/sign-in');
+      flushSync(() => setRedirecting(true));
+    };
+
+    window.addEventListener(UNAUTHORIZED_EVENT, redirectToSignIn, { once: true });
+
+    return () => window.removeEventListener(UNAUTHORIZED_EVENT, redirectToSignIn);
+  }, []);
+
+  if (redirecting) {
+    return <div className="bg-sidebar min-h-svh" />;
+  }
+
   return (
     <TooltipProvider>
       <SidebarProvider defaultOpen={defaultOpen} className="h-dvh min-h-0 overflow-clip">
@@ -54,6 +75,7 @@ export function AdminShell({ children, defaultOpen }: { children: ReactNode; def
           </ScrollArea>
         </SidebarInset>
       </SidebarProvider>
+      <Toaster />
     </TooltipProvider>
   );
 }

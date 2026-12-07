@@ -1,5 +1,5 @@
-import type { BaseResponse } from '@/lib/api';
 import type { Preferences } from '@/lib/types/preferences';
+import { readResponse } from './request';
 
 async function request(
   action: 'detail' | 'update',
@@ -14,17 +14,7 @@ async function request(
     signal,
   });
 
-  if (!response.ok) {
-    throw new Error();
-  }
-
-  const result: BaseResponse<Preferences> = await response.json();
-
-  if (result.code !== 0 || result.data === null) {
-    throw new Error(result.message);
-  }
-
-  return result.data;
+  return readResponse(response);
 }
 
 export function getPreferences(signal?: AbortSignal): Promise<Preferences> {

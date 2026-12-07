@@ -4,6 +4,7 @@ import type { WorkflowNodeCatalog } from '@/lib/types/workflow';
 import type { RunEvent } from '@/lib/workflow/model';
 import { parseRunEvent } from '@/lib/workflow/model/events';
 import { request } from './request';
+import { notifyUnauthorized } from './unauthorized';
 
 export function listWorkflowNodes(signal?: AbortSignal): Promise<WorkflowNodeCatalog> {
   return request('/api/workflow/list', {}, signal);
@@ -32,6 +33,10 @@ export async function runWorkflow(
 
   if (!response.headers.get('Content-Type')?.startsWith('text/event-stream')) {
     const result: unknown = await response.json();
+
+    if (isRecord(result)) {
+      notifyUnauthorized(result.code);
+    }
 
     throw new Error(isRecord(result) && typeof result.message === 'string' ? result.message : '');
   }

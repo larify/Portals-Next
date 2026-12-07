@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono, Inter } from 'next/font/google';
-import { Toaster } from '@/components/ui/sonner';
 import { cn } from '@/lib/shared/classnames';
 import '@/styles/ui.module.css';
 import '../styles/globals.css';
@@ -31,10 +30,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="en"
       className={cn('h-full', 'antialiased', geistSans.variable, geistMono.variable, 'font-sans', inter.variable)}
     >
-      <body className="flex min-h-full flex-col">
-        {children}
-        <Toaster />
-      </body>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }
