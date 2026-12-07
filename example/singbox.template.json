@@ -46,7 +46,7 @@
         "server": "dnspod-dns"
       },
       {
-        "rule_set": ["personal-proxy", "personal-specify-proxy", "geosite-!cn"],
+        "rule_set": ["personal-proxy", "personal-apple-specify", "personal-specify-proxy", "geosite-!cn"],
         "server": "google-dns"
       },
       {
