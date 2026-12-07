@@ -241,7 +241,12 @@ export const schema: NodeModule['schema'] = {
           !node.realmUrl &&
           !!node.portRanges?.length &&
           !(node.portRanges.length === 1 && /^\d+$/.test(node.portRanges[0])),
-        transform: (_, node) => node.portRanges?.map((range) => range.replace('-', ':')),
+        transform: (_, node) =>
+          node.portRanges?.map((range) => {
+            const [start, end = start] = range.split('-');
+
+            return `${start}:${end}`;
+          }),
       }),
       realm: object(
         {
