@@ -605,6 +605,7 @@
       "rankingPosition": "第 {rank} 名",
       "rankingSearch": "搜索排行中的 URL",
       "rankingNoMatches": "排行中没有匹配的 URL",
+      "rankingRouteUnavailable": "路由配置已删除或已修改",
       "visits": "访问次数",
       "noVisits": "当前时间范围内暂无访问记录",
       "loading": "正在加载…",

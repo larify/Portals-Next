@@ -605,6 +605,7 @@
       "rankingPosition": "Rank {rank}",
       "rankingSearch": "Search ranked URLs",
       "rankingNoMatches": "No ranked URLs match your search",
+      "rankingRouteUnavailable": "The route configuration has been deleted or changed",
       "visits": "Visits",
       "noVisits": "No visits recorded in this time range",
       "loading": "Loading…",

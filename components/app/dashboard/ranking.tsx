@@ -19,6 +19,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { ANALYTICS_LIMITS, ANALYTICS_ROUTE_TYPES } from '@/lib/constants/analytics';
 import { ROUTE_ICONS } from '@/lib/constants/routes';
 import type { AnalyticsLimit, AnalyticsRanking, AnalyticsRankingItem } from '@/lib/types/analytics';
@@ -105,7 +106,19 @@ function RankingList({ items, search }: { items: AnalyticsRankingItem[]; search:
                   {item.url}
                 </Link>
               ) : (
-                <span className="min-w-0 truncate font-medium">{item.url}</span>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <span
+                        tabIndex={0}
+                        className="focus-visible:ring-ring min-w-0 truncate rounded-sm font-medium focus-visible:ring-2 focus-visible:outline-none"
+                      />
+                    }
+                  >
+                    {item.url}
+                  </TooltipTrigger>
+                  <TooltipContent side="top">{t('admin.dashboard.rankingRouteUnavailable')}</TooltipContent>
+                </Tooltip>
               )}
               <Button
                 type="button"
