@@ -1,9 +1,6 @@
 import { useId } from 'react';
 
-const LOGO_PALETTES = {
-  default: ['rgb(171, 0, 164)', 'rgb(125, 46, 255)', 'rgb(29, 99, 237)', 'rgb(28, 144, 237)', 'rgb(136, 213, 192)'],
-  portal: ['#a45061', '#e7754b', '#ffb071', '#ffdfad', '#c07b65'],
-} as const;
+const LOGO_COLORS = ['#a45061', '#e7754b', '#ffb071', '#ffdfad', '#c07b65'] as const;
 
 const PORTAL_PARTICLES = [
   [-84, 12.2, 0.4, 0.42],
@@ -27,7 +24,7 @@ const PORTAL_PARTICLES = [
   [212, 12.7, 0.29, 0.2],
 ] as const;
 
-export function Logo({ size = 24, variant = 'default' }: { size?: number; variant?: keyof typeof LOGO_PALETTES }) {
+export function Logo({ size = 24 }: { size?: number }) {
   const gradientId = useId();
   const fadeId = `${gradientId}-fade`;
   const maskId = `${gradientId}-mask`;
@@ -43,13 +40,13 @@ export function Logo({ size = 24, variant = 'default' }: { size?: number; varian
       <svg
         xmlns="http://www.w3.org/2000/svg"
         className="animate-spin overflow-visible duration-3000 motion-reduce:animate-none"
-        style={{ width: '100%', height: '100%', animationDuration: variant === 'portal' ? '3s' : undefined }}
+        style={{ width: '100%', height: '100%', animationDuration: '3s' }}
         viewBox="0 0 24 24"
         fill="none"
       >
         <defs>
           <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
-            {LOGO_PALETTES[variant].map((color, index, colors) => (
+            {LOGO_COLORS.map((color, index, colors) => (
               <stop key={color} offset={index / (colors.length - 1)} stopColor={color} />
             ))}
           </linearGradient>
@@ -69,22 +66,21 @@ export function Logo({ size = 24, variant = 'default' }: { size?: number; varian
           </mask>
         </defs>
         <circle cx={12} cy={12} r={10} stroke={`url(#${gradientId})`} strokeWidth={3} mask={`url(#${maskId})`} />
-        {variant === 'portal' &&
-          PORTAL_PARTICLES.map(([angle, distance, radius, opacity]) => {
-            const radians = (angle * Math.PI) / 180;
+        {PORTAL_PARTICLES.map(([angle, distance, radius, opacity]) => {
+          const radians = (angle * Math.PI) / 180;
 
-            return (
-              <circle
-                key={angle}
-                cx={12 + Math.cos(radians) * distance}
-                cy={12 + Math.sin(radians) * distance}
-                r={radius}
-                fill={opacity > 0.65 ? LOGO_PALETTES.portal[3] : LOGO_PALETTES.portal[1]}
-                opacity={opacity}
-                mask={`url(#${particleMaskId})`}
-              />
-            );
-          })}
+          return (
+            <circle
+              key={angle}
+              cx={(12 + Math.cos(radians) * distance).toFixed(6)}
+              cy={(12 + Math.sin(radians) * distance).toFixed(6)}
+              r={radius}
+              fill={opacity > 0.65 ? LOGO_COLORS[3] : LOGO_COLORS[1]}
+              opacity={opacity}
+              mask={`url(#${particleMaskId})`}
+            />
+          );
+        })}
       </svg>
     </div>
   );

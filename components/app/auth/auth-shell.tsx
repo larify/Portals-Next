@@ -16,21 +16,24 @@ export function AuthShell({ children }: { children: ReactNode }) {
 
   return (
     <TooltipProvider>
-      <div className="bg-background flex min-h-svh flex-col">
-        <header className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <div className="bg-background mx-auto flex min-h-svh w-full max-w-360 flex-col">
+        <header className="relative z-30 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-[clamp(1rem,4vw,4rem)] pt-[clamp(1rem,4svh,2.75rem)]">
           <Link
             href="/"
-            className="focus-visible:ring-ring flex items-center gap-2 rounded-sm text-base font-semibold tracking-tight outline-none focus-visible:ring-2"
+            className="flex max-w-full min-w-0 items-center gap-2 justify-self-start rounded-sm text-sm font-semibold tracking-tight uppercase outline-none focus-visible:ring-2 focus-visible:ring-current sm:text-xl"
           >
-            <Logo size={20} />
+            <Logo />
             Portals
           </Link>
-          <div className="flex items-center gap-1">
+          <nav
+            aria-label={t('home.navigation')}
+            className="flex items-center gap-0.5 justify-self-end p-1 max-sm:gap-0"
+          >
             <LanguageControl compact />
             <ThemeControl compact />
-          </div>
+          </nav>
         </header>
-        <main className="flex max-h-320 flex-1 items-center justify-center">
+        <main className="flex max-h-320 flex-1 items-center justify-center px-[clamp(1rem,4vw,4rem)] py-8">
           <div className="w-full max-w-sm">
             <div className="mb-8">
               <h1 id="auth-title" className="text-2xl font-semibold tracking-tight">

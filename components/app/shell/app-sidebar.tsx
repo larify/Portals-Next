@@ -93,7 +93,7 @@ export function AppSidebar() {
               aria-label="Portals"
               render={<Link href="/dashboard" onClick={closeMobile} />}
             >
-              <Logo variant="portal" />
+              <Logo />
               <span className="text-base font-semibold group-data-[collapsible=icon]:hidden">Portals</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
