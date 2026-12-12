@@ -20,23 +20,27 @@
   "dns": {
     "servers": [
       {
-        "address": "https://8.8.8.8/dns-query",
+        "type": "https",
+        "server": "8.8.8.8",
+        "path": "/dns-query",
         "detour": "手动选择",
         "tag": "google-dns"
       },
       {
-        "address": "https://1.1.1.1/dns-query",
+        "type": "https",
+        "server": "1.1.1.1",
+        "path": "/dns-query",
         "detour": "手动选择",
         "tag": "cloudflare-dns"
       },
       {
-        "address": "119.29.29.29",
-        "detour": "direct",
+        "type": "udp",
+        "server": "119.29.29.29",
         "tag": "dnspod-dns"
       },
       {
-        "address": "119.29.29.29",
-        "detour": "direct",
+        "type": "udp",
+        "server": "119.29.29.29",
         "tag": "aliyun-dns"
       }
     ],
@@ -48,10 +52,6 @@
       {
         "rule_set": ["personal-proxy", "personal-apple-specify", "personal-specify-proxy", "geosite-!cn"],
         "server": "google-dns"
-      },
-      {
-        "outbound": "any",
-        "server": "dnspod-dns"
       }
     ],
     "final": "google-dns",
@@ -95,6 +95,10 @@
     }
   ],
   "route": {
+    "default_domain_resolver": {
+      "server": "dnspod-dns",
+      "strategy": "ipv4_only"
+    },
     "auto_detect_interface": true
   }
 }
