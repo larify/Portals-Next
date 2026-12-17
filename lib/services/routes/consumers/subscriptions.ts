@@ -71,7 +71,12 @@ export async function handle(input: ConsumerRequest): Promise<Response> {
 
     const config = repository.findByPath(input.pathname);
 
-    if (!config || !config.status) {
+    if (!config) {
+      return routeError('notFound');
+    }
+
+    input.onMatch?.(config.id);
+    if (!config.status) {
       return routeError('notFound');
     }
 

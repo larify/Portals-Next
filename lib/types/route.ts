@@ -32,6 +32,7 @@ export interface RouteRequest {
 
 export interface ConsumerRequest extends RouteRequest {
   pathname: string;
+  onMatch?: (id: string) => void;
 }
 
 export type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };

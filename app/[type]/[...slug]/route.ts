@@ -30,13 +30,21 @@ async function handle(req: Request, context: RouteHandlerContext): Promise<Respo
     }
 
     const requestId = getRequestId();
+    let routeId: string | null = null;
     let statusCode: number | null = null;
     let errorCode: number | null = null;
 
     try {
       const { default: service } = await services[match.type]();
 
-      const response = await service.handle({ req, params, pathname: match.pathname });
+      const response = await service.handle({
+        req,
+        params,
+        pathname: match.pathname,
+        onMatch(id) {
+          routeId = id;
+        },
+      });
 
       statusCode = response.status;
       errorCode = getErrorCode(response);
@@ -56,6 +64,7 @@ async function handle(req: Request, context: RouteHandlerContext): Promise<Respo
 
           analytics.record({
             requestId,
+            routeId,
             visitAt,
             routeType: match.type,
             url: resolveUrl(req.url, headers),

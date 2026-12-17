@@ -28,6 +28,7 @@ export interface AnalyticsEvent {
   requestId: string;
   visitAt: Date;
   routeType: RouteType;
+  routeId: string | null;
   url: string;
   pathname: string;
   ua?: string | null;
@@ -72,6 +73,7 @@ export type AnalyticsRecentLimit = (typeof ANALYTICS_RECENT_LIMITS)[number];
 export interface AnalyticsDetailRequest {
   routeType: RouteType;
   id: string;
+  url?: string;
   range: AnalyticsDetailRange;
   to: number;
 }
@@ -79,6 +81,7 @@ export interface AnalyticsDetailRequest {
 export interface AnalyticsDetailParams extends AnalyticsRange {
   routeType: RouteType;
   id: string;
+  url?: string;
   granularity: AnalyticsGranularity;
 }
 

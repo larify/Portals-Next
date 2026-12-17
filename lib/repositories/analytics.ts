@@ -33,17 +33,21 @@ export function series({ from, to, granularity }: AnalyticsTotalsParams) {
     .all();
 }
 
+function entryUrl() {
+  return sql<string>`case when instr(${analytics.url}, '?') > 0 then substr(${analytics.url}, 1, instr(${analytics.url}, '?') - 1) else ${analytics.url} end`;
+}
+
 export function ranking({ from, to, routeType, limit }: AnalyticsRankingParams): AnalyticsRankingItem[] {
-  const url = sql<string>`case when instr(${analytics.url}, '?') > 0 then substr(${analytics.url}, 1, instr(${analytics.url}, '?') - 1) else ${analytics.url} end`;
+  const url = entryUrl();
   const visits = count();
 
   const ranked = db
     .select({
       routeType: analytics.routeType,
-      pathname: sql<
+      routeId: sql<
         string | null
-      >`case when min(${analytics.pathname}) = max(${analytics.pathname}) then min(${analytics.pathname}) end`.as(
-        'analytics_pathname',
+      >`case when min(${analytics.routeId}) = max(${analytics.routeId}) then min(${analytics.routeId}) end`.as(
+        'analytics_route_id',
       ),
       url: url.as('analytics_url'),
       count: visits.as('analytics_count'),
@@ -71,14 +75,11 @@ export function ranking({ from, to, routeType, limit }: AnalyticsRankingParams):
       count: ranked.count,
     })
     .from(ranked)
-    .leftJoin(proxies, and(eq(ranked.routeType, ROUTE_TYPE.PROXY), eq(proxies.pathname, ranked.pathname)))
-    .leftJoin(redirects, and(eq(ranked.routeType, ROUTE_TYPE.REDIRECT), eq(redirects.pathname, ranked.pathname)))
-    .leftJoin(caches, and(eq(ranked.routeType, ROUTE_TYPE.CACHE), eq(caches.pathname, ranked.pathname)))
-    .leftJoin(originals, and(eq(ranked.routeType, ROUTE_TYPE.ORIGINAL), eq(originals.pathname, ranked.pathname)))
-    .leftJoin(
-      subscriptions,
-      and(eq(ranked.routeType, ROUTE_TYPE.SUBSCRIPTION), eq(subscriptions.pathname, ranked.pathname)),
-    )
+    .leftJoin(proxies, and(eq(ranked.routeType, ROUTE_TYPE.PROXY), eq(proxies.id, ranked.routeId)))
+    .leftJoin(redirects, and(eq(ranked.routeType, ROUTE_TYPE.REDIRECT), eq(redirects.id, ranked.routeId)))
+    .leftJoin(caches, and(eq(ranked.routeType, ROUTE_TYPE.CACHE), eq(caches.id, ranked.routeId)))
+    .leftJoin(originals, and(eq(ranked.routeType, ROUTE_TYPE.ORIGINAL), eq(originals.id, ranked.routeId)))
+    .leftJoin(subscriptions, and(eq(ranked.routeType, ROUTE_TYPE.SUBSCRIPTION), eq(subscriptions.id, ranked.routeId)))
     .orderBy(desc(ranked.count), asc(ranked.url), asc(ranked.routeType))
     .all();
 }
@@ -91,12 +92,7 @@ export function configuration(routeType: RouteType, id: string) {
   return db.select({ name: table.name, pathname: table.pathname }).from(table).where(eq(table.id, id)).get();
 }
 
-function visitsQuery({
-  routeType,
-  from,
-  to,
-  pathname,
-}: Omit<AnalyticsDetailParams, 'id' | 'granularity'> & { pathname: string }) {
+function visitsQuery({ routeType, from, to, id, url }: Omit<AnalyticsDetailParams, 'granularity'>) {
   return db
     .select({
       id: analytics.id,
@@ -114,7 +110,8 @@ function visitsQuery({
     .where(
       and(
         eq(analytics.routeType, routeType),
-        eq(analytics.pathname, pathname),
+        eq(analytics.routeId, id),
+        url === undefined ? undefined : eq(entryUrl(), url),
         gte(analytics.visitAt, from),
         lt(analytics.visitAt, to),
       ),

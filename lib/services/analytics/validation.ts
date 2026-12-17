@@ -54,6 +54,7 @@ export function event(input: unknown): AnalyticsEvent {
     'requestId',
     'visitAt',
     'routeType',
+    'routeId',
     'url',
     'pathname',
     'ua',
@@ -83,6 +84,7 @@ export function event(input: unknown): AnalyticsEvent {
     requestId: v.string(value.requestId),
     visitAt: date(value.visitAt),
     routeType: v.choice(value.routeType, ANALYTICS_ROUTE_TYPES),
+    routeId: v.nullableString(value.routeId),
     url,
     pathname,
     ua: v.nullableString(value.ua),
@@ -121,12 +123,13 @@ function detailParams(value: Record<string, unknown>): AnalyticsDetailParams {
     ...range({ from, to }),
     routeType: v.choice(value.routeType, ANALYTICS_ROUTE_TYPES),
     id: v.string(value.id),
+    url: value.url === undefined ? undefined : v.url(value.url),
     granularity: selectedRange === '24h' ? 'hour' : 'day',
   };
 }
 
 export function detail(input: unknown) {
-  const value = params(input, ['routeType', 'id', 'range', 'to', 'timeZone']);
+  const value = params(input, ['routeType', 'id', 'url', 'range', 'to', 'timeZone']);
   const timeZone = v.string(value.timeZone);
 
   try {
@@ -139,7 +142,7 @@ export function detail(input: unknown) {
 }
 
 export function visits(input: unknown) {
-  const value = params(input, ['routeType', 'id', 'range', 'to', 'limit']);
+  const value = params(input, ['routeType', 'id', 'url', 'range', 'to', 'limit']);
 
   return { ...detailParams(value), limit: v.choice(value.limit ?? 5, ANALYTICS_RECENT_LIMITS) };
 }

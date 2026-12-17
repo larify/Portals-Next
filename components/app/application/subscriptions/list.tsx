@@ -1,10 +1,10 @@
 'use client';
 
-import { Ban, CircleCheck, CircleSlash, LoaderCircle, Play, Trash2, Workflow } from 'lucide-react';
+import { Ban, CircleCheck, CircleSlash, DiagramFlowHorizontal, LoaderCircle, Play, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { useRef, useState } from 'react';
 import type { ComponentType, ReactElement, ReactNode } from 'react';
+import { RouteListTitle } from '@/components/app/routes/route-list-title';
 import { ListActions, ListActionTrigger } from '@/components/business/list-actions';
 import { RouteRecordList } from '@/components/business/record-list';
 import { Button } from '@/components/ui/button';
@@ -57,11 +57,13 @@ export function SubscriptionList({
   actionsDisabled: boolean;
 }) {
   const t = useTranslations();
+  const configureLabel = t('admin.application.subscriptions.configure');
 
   return (
     <RouteRecordList
       items={items}
       shortcutType="subscription"
+      actionsWidth="6.5rem"
       pathnameLabel={t('admin.application.subscriptions.columns.pathname')}
       loading={loading}
       initialLoading={initialLoading}
@@ -72,27 +74,7 @@ export function SubscriptionList({
       onSelectAll={onSelectAll}
       actionsDisabled={actionsDisabled}
       renderItem={(subscription) => ({
-        title: (
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <Button
-                  variant="link"
-                  size="sm"
-                  className="block h-auto max-w-full cursor-pointer truncate p-0 text-left font-medium hover:no-underline"
-                  disabled={actionsDisabled}
-                  nativeButton={false}
-                  render={<Link href={`/application/subscriptions/workflow/${encodeURIComponent(subscription.id)}`} />}
-                />
-              }
-            >
-              {subscription.name}
-            </TooltipTrigger>
-            <TooltipContent side="top" className="break-words whitespace-pre-wrap">
-              {subscription.description || subscription.name}
-            </TooltipContent>
-          </Tooltip>
-        ),
+        title: <RouteListTitle drawer={Drawer} item={subscription} disabled={actionsDisabled} onUpdated={onUpdated} />,
         status: (
           <SubscriptionStatus
             enabled={subscription.status}
@@ -101,14 +83,23 @@ export function SubscriptionList({
         ),
         actions: (
           <ListActions disabled={actionsDisabled}>
-            <Drawer id={subscription.id} onSaved={onUpdated} disabled={actionsDisabled} />
-            <ListActionTrigger
-              disabled={actionsDisabled}
-              href={`/application/subscriptions/workflow/${encodeURIComponent(subscription.id)}`}
-              label={t('admin.application.subscriptions.configure')}
-            >
-              <Workflow />
-            </ListActionTrigger>
+            <>
+              <Drawer id={subscription.id} onSaved={onUpdated} disabled={actionsDisabled} />
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <ListActionTrigger
+                      disabled={actionsDisabled}
+                      href={`/application/subscriptions/workflow/${encodeURIComponent(subscription.id)}`}
+                      label={configureLabel}
+                    />
+                  }
+                >
+                  <DiagramFlowHorizontal />
+                </TooltipTrigger>
+                <TooltipContent side="top">{configureLabel}</TooltipContent>
+              </Tooltip>
+            </>
             <Drawer copyFromId={subscription.id} onSaved={onUpdated} disabled={actionsDisabled} />
             <SubscriptionStatusAction
               subscription={subscription}

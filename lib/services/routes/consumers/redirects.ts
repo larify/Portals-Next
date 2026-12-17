@@ -52,6 +52,7 @@ class RedirectConsumer implements RouteConsumer<'redirects'> {
         return withErrorCode(new Response(null, { status: 404 }), 'routes.REDIRECT_NOT_FOUND');
       }
 
+      input.onMatch?.(config.id);
       if (!config.status) {
         return withErrorCode(new Response(null, { status: 404 }), 'routes.ROUTE_DISABLED');
       }

@@ -72,6 +72,7 @@ class CacheConsumer implements CacheRouteConsumer {
         return withErrorCode(new Response(null, { status: 404 }), 'routes.CACHE_NOT_FOUND');
       }
 
+      input.onMatch?.(config.id);
       if (!config.status) {
         return withErrorCode(new Response(null, { status: 404 }), 'routes.ROUTE_DISABLED');
       }

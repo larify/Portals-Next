@@ -12,6 +12,7 @@ export const analytics = sqliteTable(
       .$defaultFn(() => crypto.randomUUID()),
     requestId: text('request_id').notNull(),
     routeType: text('route_type', { enum: ANALYTICS_ROUTE_TYPES }).notNull(),
+    routeId: text('route_id'),
     url: text('url').notNull(),
     pathname: text('pathname').notNull(),
     ua: text('ua'),
@@ -28,6 +29,7 @@ export const analytics = sqliteTable(
   (table) => [
     index('analytics_visit_at_idx').on(table.visitAt),
     index('analytics_route_type_visit_at_idx').on(table.routeType, table.visitAt),
+    index('analytics_route_visit_at_idx').on(table.routeType, table.routeId, table.visitAt),
     check(
       'analytics_route_type_check',
       sql`${table.routeType} in (${sql.raw(ANALYTICS_ROUTE_TYPES.map((type) => `'${type}'`).join(', '))})`,

@@ -9,6 +9,7 @@ import { PasswordInput } from '@/components/business/password-input';
 import { Button } from '@/components/ui/button';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { useHydrated } from '@/hooks/use-hydrated';
 import { authClient } from '@/lib/auth-client';
 import { getAuthError } from '@/lib/auth/errors';
 import type { AuthField } from '@/lib/auth/errors';
@@ -16,6 +17,7 @@ import type { AuthField } from '@/lib/auth/errors';
 export function SignUpForm() {
   const t = useTranslations();
   const router = useRouter();
+  const hydrated = useHydrated();
   const [pending, setPending] = useState(false);
   const [invalidFields, setInvalidFields] = useState<AuthField[]>([]);
   const submitting = useRef(false);
@@ -108,6 +110,7 @@ export function SignUpForm() {
   return (
     <section className="flex w-full items-center justify-center" aria-labelledby="auth-title">
       <form
+        method="post"
         className="flex w-full flex-col gap-10"
         onSubmit={submit}
         aria-busy={pending}
@@ -193,7 +196,7 @@ export function SignUpForm() {
           </Field>
         </FieldGroup>
         <div className="flex justify-center">
-          <Button type="submit" className="w-full" disabled={pending}>
+          <Button type="submit" className="w-full" disabled={!hydrated || pending}>
             {pending && <LoaderCircle className="animate-spin" />}
             {t(`auth.signUp.${pending ? 'submitting' : 'submit'}`)}
           </Button>

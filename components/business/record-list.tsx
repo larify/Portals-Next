@@ -50,6 +50,7 @@ interface RecordListProps<Item> {
   onSelect: (id: string, checked: boolean) => void;
   onSelectAll: (checked: boolean) => void;
   actionsDisabled: boolean;
+  actionsWidth?: string;
   renderItem: (item: Item) => RecordListItemContent;
 }
 
@@ -67,6 +68,7 @@ export function RecordList<Item extends RecordListItem>({
   onSelect,
   onSelectAll,
   actionsDisabled,
+  actionsWidth = '4.5rem',
   renderItem,
 }: RecordListProps<Item>) {
   const t = useTranslations();
@@ -81,7 +83,7 @@ export function RecordList<Item extends RecordListItem>({
     ...detailColumns.map((column) => column.width),
     ...(statusLabel ? ['3.5rem'] : []),
     '9.5rem',
-    '4.5rem',
+    actionsWidth,
   ].join(' ');
   const gridStyle: CSSProperties & { '--record-list-columns': string } = { '--record-list-columns': columns };
 

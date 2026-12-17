@@ -1,4 +1,10 @@
-import { ArrowRightLeft, DatabaseZap, FileCodeCorner, Navigation, Rss } from 'lucide-react';
+import {
+  ArrowRightLeft,
+  CircleChevronsRight,
+  DatabaseZap,
+  DiagramFlowHorizontal,
+  FileTextSparkles,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export const ROUTE_TYPE = {
@@ -23,8 +29,8 @@ export const ROUTE_MODE_OPTIONS = [
 
 export const ROUTE_ICONS = {
   proxies: ArrowRightLeft,
-  redirects: Navigation,
+  redirects: CircleChevronsRight,
   caches: DatabaseZap,
-  originals: FileCodeCorner,
-  subscriptions: Rss,
+  originals: FileTextSparkles,
+  subscriptions: DiagramFlowHorizontal,
 } satisfies Record<RouteType, LucideIcon>;

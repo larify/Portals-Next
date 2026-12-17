@@ -2,7 +2,7 @@
 
 import { ArrowLeft, RefreshCw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { AnalyticsDurations, AnalyticsStatuses, AnalyticsTrend } from '@/components/app/analytics/charts';
 import { AnalyticsEntries, AnalyticsIps } from '@/components/app/analytics/distributions';
@@ -22,6 +22,7 @@ import type { AnalyticsDetailRange, AnalyticsRecentLimit } from '@/lib/types/ana
 export function AnalyticsDetail({ routeType, id }: { routeType: RouteType; id: string }) {
   const t = useTranslations();
   const router = useRouter();
+  const url = useSearchParams().get('url') ?? undefined;
   const [selection, setSelection] = useState<{ range: AnalyticsDetailRange; to: number }>(() => ({
     range: '24h',
     to: Date.now(),
@@ -29,10 +30,13 @@ export function AnalyticsDetail({ routeType, id }: { routeType: RouteType; id: s
   const [limit, setLimit] = useState<AnalyticsRecentLimit>(5);
   const [retainRecent, setRetainRecent] = useState(false);
   const detailParams = useMemo(
-    () => ({ routeType, id, ...selection, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
-    [routeType, id, selection],
+    () => ({ routeType, id, url, ...selection, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
+    [routeType, id, url, selection],
   );
-  const visitParams = useMemo(() => ({ routeType, id, ...selection, limit }), [routeType, id, selection, limit]);
+  const visitParams = useMemo(
+    () => ({ routeType, id, url, ...selection, limit }),
+    [routeType, id, url, selection, limit],
+  );
   const detail = useDashboardQuery(getAnalyticsDetail, detailParams, 0);
   const recent = useDashboardQuery(getAnalyticsVisits, visitParams, 0);
   const data = detail.data;

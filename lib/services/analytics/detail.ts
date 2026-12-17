@@ -94,12 +94,7 @@ function bucketFor(granularity: AnalyticsDetailParams['granularity'], timeZone: 
 export function detail(input: unknown): AnalyticsDetail {
   const params = v.detail(input);
   const config = configuration(params);
-  const rows = repository.distribution({
-    routeType: params.routeType,
-    pathname: config.pathname,
-    from: params.from,
-    to: params.to,
-  });
+  const rows = repository.distribution(params);
   const byTime = new Map<number, AnalyticsDetailPoint>();
   const byIp = new Map<string, AnalyticsIpCount>();
   const entries = { address: new Map() as Counts, host: new Map() as Counts, path: new Map() as Counts };
@@ -195,10 +190,11 @@ export function detail(input: unknown): AnalyticsDetail {
 
 export function visits(input: unknown): AnalyticsVisit[] {
   const params = v.visits(input);
-  const config = configuration(params);
+
+  configuration(params);
 
   return repository
-    .recent({ routeType: params.routeType, pathname: config.pathname, from: params.from, to: params.to }, params.limit)
+    .recent(params, params.limit)
     .map(({ url, visitAt, ...visit }) => ({ ...visit, entry: entry(url).address, visitAt: visitAt.getTime() }));
 }
 

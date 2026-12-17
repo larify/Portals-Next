@@ -52,6 +52,7 @@ class OriginalConsumer implements RouteConsumer<'originals'> {
         return withErrorCode(new Response(null, { status: 404 }), 'routes.ORIGINAL_NOT_FOUND');
       }
 
+      input.onMatch?.(config.id);
       if (!config.status) {
         return withErrorCode(new Response(null, { status: 404 }), 'routes.ROUTE_DISABLED');
       }

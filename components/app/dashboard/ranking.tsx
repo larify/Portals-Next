@@ -100,7 +100,10 @@ function RankingList({ items, search }: { items: AnalyticsRankingItem[]; search:
             <div className="col-start-2 row-start-1 flex min-w-0 items-center gap-1.5 self-end">
               {item.routeId ? (
                 <Link
-                  href={`/analytics/${item.routeType}/${encodeURIComponent(item.routeId)}`}
+                  href={{
+                    pathname: `/analytics/${item.routeType}/${encodeURIComponent(item.routeId)}`,
+                    query: { url: item.url },
+                  }}
                   className="focus-visible:ring-ring min-w-0 cursor-pointer truncate rounded-sm font-medium no-underline focus-visible:ring-2 focus-visible:outline-none"
                 >
                   {item.url}

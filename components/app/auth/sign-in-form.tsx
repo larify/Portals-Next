@@ -21,14 +21,11 @@ export function SignInForm() {
   const [invalidFields, setInvalidFields] = useState<AuthField[]>([]);
   const submitting = useRef(false);
 
-  async function submit(event: React.SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    if (submitting.current) {
+  async function signIn(form: HTMLFormElement | null) {
+    if (!form || submitting.current) {
       return;
     }
 
-    const form = event.currentTarget;
     const data = new FormData(form);
     const identifier = String(data.get('identifier') ?? '').trim();
     const password = String(data.get('password') ?? '');
@@ -38,7 +35,7 @@ export function SignInForm() {
       issues.push({ field: 'identifier', message: t('auth.shared.identifierRequired') });
     }
 
-    if (!password) {
+    if (!password.trim()) {
       issues.push({ field: 'password', message: t('auth.shared.passwordRequired') });
     } else if (password.length < 6 || password.length > 24) {
       issues.push({ field: 'password', message: t('auth.shared.passwordHelp') });
@@ -99,7 +96,14 @@ export function SignInForm() {
   return (
     <section className="w-full" aria-labelledby="auth-title">
       <form
-        onSubmit={submit}
+        method="post"
+        onSubmit={(event) => event.preventDefault()}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && !event.nativeEvent.isComposing && event.target instanceof HTMLInputElement) {
+            event.preventDefault();
+            void signIn(event.currentTarget);
+          }
+        }}
         aria-busy={pending}
         noValidate
         onChange={(event) => {
@@ -145,7 +149,7 @@ export function SignInForm() {
           </Field>
         </FieldGroup>
         <div className="mt-10 flex justify-center">
-          <Button type="submit" className="w-full" disabled={pending}>
+          <Button type="button" className="w-full" onClick={(event) => void signIn(event.currentTarget.form)}>
             {pending && <LoaderCircle className="animate-spin" />}
             {t(`auth.signIn.${pending ? 'submitting' : 'submit'}`)}
           </Button>
