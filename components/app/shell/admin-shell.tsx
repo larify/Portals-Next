@@ -1,47 +1,50 @@
 'use client';
 
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
-import { Home, PanelLeft } from 'lucide-react';
+import { Home, Menu, PanelLeft } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { LanguageControl, ThemeControl } from '@/components/app/settings/system/preferences-controls';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Separator } from '@/components/ui/separator';
 import { SidebarInset, SidebarProvider, useSidebar } from '@/components/ui/sidebar';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { UNAUTHORIZED_EVENT } from '@/lib/client/unauthorized';
+import { AdminActions } from './admin-actions';
 import { AppSidebar } from './app-sidebar';
-import { UserMenu } from './user-menu';
 
 function AdminHeader() {
   const t = useTranslations();
-  const { toggleSidebar } = useSidebar();
+  const { toggleSidebar, isMobile, openMobile } = useSidebar();
 
   return (
-    <header className="flex h-12 shrink-0 items-center gap-2 border-b pl-3 md:pl-4 lg:pl-6">
-      <Button variant="ghost" size="icon-sm" onClick={toggleSidebar} aria-label={t('admin.toggleSidebar')}>
-        <PanelLeft />
-      </Button>
+    <header className="flex h-14 shrink-0 items-center gap-2 border-b px-2 md:h-12 md:pr-0 md:pl-4 lg:pl-6">
       <Button
+        variant="ghost"
+        size="icon-sm"
+        className="max-md:size-11"
+        aria-expanded={isMobile ? openMobile : undefined}
+        onClick={toggleSidebar}
+        aria-label={t('admin.toggleSidebar')}
+      >
+        <Menu className="size-6 md:hidden" />
+        <PanelLeft className="max-md:hidden" />
+      </Button>
+      <span className="flex-1 text-center text-[17px] font-semibold md:hidden">{t('admin.title')}</span>
+      <Button
+        className="max-md:size-11"
         variant="ghost"
         size="icon-sm"
         nativeButton={false}
         render={<Link href="/" />}
         aria-label={t('admin.home')}
       >
-        <Home />
+        <Home className="size-[22px] md:size-4" />
       </Button>
-      <div className="ml-auto flex min-w-0 items-center gap-1">
-        <LanguageControl compact />
-        <ThemeControl compact />
-        <Separator orientation="vertical" className="mx-1 data-vertical:h-4 data-vertical:self-center" />
-        <UserMenu />
-      </div>
+      {!isMobile && <AdminActions />}
     </header>
   );
 }

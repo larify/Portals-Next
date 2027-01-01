@@ -19,10 +19,11 @@ import { authClient } from '@/lib/auth-client';
 
 type UserMenuProps = {
   compact?: boolean;
+  onNavigate?: () => void;
   initialImage?: string | null;
 };
 
-export function UserMenu({ compact = false, initialImage }: UserMenuProps = {}) {
+export function UserMenu({ compact = false, onNavigate, initialImage }: UserMenuProps = {}) {
   const t = useTranslations();
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
@@ -65,7 +66,7 @@ export function UserMenu({ compact = false, initialImage }: UserMenuProps = {}) 
             className={
               compact
                 ? 'border-0 bg-transparent text-current hover:bg-transparent hover:text-current hover:opacity-80 aria-expanded:bg-transparent aria-expanded:text-current dark:hover:bg-transparent'
-                : 'min-w-0 gap-2'
+                : 'min-w-0 gap-2 max-md:ml-auto max-md:h-11 max-md:text-base'
             }
             disabled={isPending || signingOut}
             aria-label={compact ? t('admin.sidebar.account') : undefined}
@@ -99,7 +100,7 @@ export function UserMenu({ compact = false, initialImage }: UserMenuProps = {}) 
         )}
       </DropdownMenuTrigger>
       <DropdownMenuContent side="bottom" align="end" className="w-max min-w-0">
-        <DropdownMenuItem render={<Link href="/settings/account" />}>
+        <DropdownMenuItem render={<Link href="/settings/account" onNavigate={onNavigate} />}>
           <UserRound />
           {t('admin.sidebar.account')}
         </DropdownMenuItem>

@@ -80,6 +80,7 @@
     "copyPath": "Copy full URL"
   },
   "admin": {
+    "title": "Manage",
     "navigation": "Admin navigation",
     "toggleSidebar": "Toggle sidebar",
     "home": "Home",

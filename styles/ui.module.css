@@ -1,4 +1,9 @@
 /* body 作用域兼容 Turbopack 校验，使用 :where 避免增加选择器权重。 */
+:where(body) [data-slot='sidebar'][data-mobile='true'] {
+  width: min(88vw, 24rem);
+  padding-top: env(safe-area-inset-top);
+}
+
 :where(body) [data-slot='combobox-chip-remove'] {
   width: calc(var(--spacing) * 5);
   height: calc(var(--spacing) * 5);

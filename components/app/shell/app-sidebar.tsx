@@ -1,14 +1,16 @@
 'use client';
 
-import { ChevronRight, Gauge, Settings, UserRound } from 'lucide-react';
+import { ChevronRight, Gauge, Settings, UserRound, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useId, useState } from 'react';
 import { Logo } from '@/components/business/logo';
+import { Button } from '@/components/ui/button';
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -22,6 +24,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import { ROUTE_ICONS } from '@/lib/constants/routes';
+import { AdminActions } from './admin-actions';
 
 const NAVIGATION_GROUPS = [
   {
@@ -83,7 +86,7 @@ export function AppSidebar() {
 
   return (
     <Sidebar variant="inset" collapsible="icon">
-      <SidebarHeader>
+      <SidebarHeader className="max-md:flex-row max-md:items-center max-md:border-b max-md:p-3">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
@@ -93,19 +96,28 @@ export function AppSidebar() {
               aria-label="Portals"
               render={<Link href="/dashboard" onClick={closeMobile} />}
             >
-              <Logo />
-              <span className="text-base font-semibold group-data-[collapsible=icon]:hidden">Portals</span>
+              <Logo size={isMobile ? 32 : 24} />
+              <span className="text-base font-semibold group-data-[collapsible=icon]:hidden max-md:text-lg">
+                Portals
+              </span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
+        {isMobile && (
+          <Button variant="ghost" size="icon" className="size-11" aria-label={t('shared.close')} onClick={closeMobile}>
+            <X className="size-6" />
+          </Button>
+        )}
       </SidebarHeader>
       <SidebarContent>
         <nav aria-label={t('admin.navigation')}>
           {NAVIGATION_GROUPS.map((group) => (
-            <SidebarGroup key={group.label}>
-              <SidebarGroupLabel>{t(`admin.groups.${group.label}`)}</SidebarGroupLabel>
+            <SidebarGroup key={group.label} className="max-md:px-3">
+              <SidebarGroupLabel className="max-md:px-4 max-md:text-sm">
+                {t(`admin.groups.${group.label}`)}
+              </SidebarGroupLabel>
               <SidebarGroupContent>
-                <SidebarMenu>
+                <SidebarMenu className="max-md:gap-2">
                   {group.items.map((item) => {
                     const active = isNavigationActive(pathname, item.href);
                     const label = t(`admin.sidebar.${item.label}`);
@@ -114,6 +126,7 @@ export function AppSidebar() {
                     return (
                       <SidebarMenuItem key={item.href}>
                         <SidebarMenuButton
+                          className="max-md:h-13 max-md:gap-3 max-md:rounded-xl max-md:px-4 max-md:text-base max-md:[&_svg]:size-[22px]"
                           isActive={active}
                           tooltip={{ children: label, side: 'top' }}
                           aria-current={!hasSubmenu && pathname === item.href ? 'page' : undefined}
@@ -140,6 +153,7 @@ export function AppSidebar() {
                               return (
                                 <SidebarMenuSubItem key={child.href}>
                                   <SidebarMenuSubButton
+                                    className="max-md:h-11 max-md:rounded-lg max-md:px-4 max-md:data-[size=md]:text-base"
                                     isActive={childActive}
                                     aria-current={childActive ? 'page' : undefined}
                                     render={<Link href={child.href} onClick={closeMobile} />}
@@ -160,6 +174,11 @@ export function AppSidebar() {
           ))}
         </nav>
       </SidebarContent>
+      {isMobile && (
+        <SidebarFooter className="border-t px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+          <AdminActions />
+        </SidebarFooter>
+      )}
     </Sidebar>
   );
 }
