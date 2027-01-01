@@ -22,10 +22,12 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          fetch-depth: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '0' || '1' }}
           persist-credentials: false
 
       - name: Determine image tag
         id: tag
+        shell: bash
         env:
           EVENT: ${{ github.event_name }}
           REF: ${{ github.ref }}
@@ -33,7 +35,13 @@ jobs:
           case "$EVENT:$REF" in
             push:refs/heads/main)
               timestamp=$(git show -s --format=%ct HEAD)
-              tag="$(date -u -d "@$timestamp" +%Y.%-m).$GITHUB_RUN_NUMBER"
+              month=$(date -u -d "@$timestamp" +%Y.%-m)
+              patch=$(git tag --list "$month.*" | awk -F. '
+                BEGIN { patch = 0 }
+                NF == 3 && $3 ~ /^[0-9]+$/ && $3 >= patch { patch = $3 + 1 }
+                END { print patch }
+              ')
+              tag="$month.$patch"
               ;;
             push:refs/heads/release) tag=unstable ;;
             workflow_dispatch:*) tag=dev ;;
